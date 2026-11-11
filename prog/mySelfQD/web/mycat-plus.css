@@ -1,0 +1,79 @@
+/* mycat-plus.css : retouches de style de l'interface myCAT, sans recompiler GWT. Va avec mycat-plus.js. */
+
+/* Poignée entre la liste et les textes */
+.mc-handle {
+  position: absolute; top: 0; right: -5px; width: 8px; height: 100%;
+  cursor: col-resize; z-index: 50;
+  background: linear-gradient(to right, transparent 3px, #99bbe8 3px, #99bbe8 5px, transparent 5px);
+  opacity: .45;
+}
+.mc-handle:hover, body.mc-dragging .mc-handle { opacity: 1; }
+body.mc-dragging, body.mc-dragging * { cursor: col-resize !important; user-select: none !important; }
+
+/* Liste des documents : fond blanc, une ligne par document */
+.gwt-Tree, table.doclist div[style*="overflow"] { background: #fff !important; }
+.gwt-Tree div[title] {
+  white-space: nowrap; overflow: visible;
+  padding-top: 4px !important; padding-bottom: 4px !important;
+  border-left: 3px solid transparent; border-bottom: 1px solid #eef2f8;
+  cursor: pointer;
+}
+.gwt-Tree div[title]:hover { background: #eaf1fb; }
+.gwt-Tree .gwt-TreeItem { font-size: 13.5px; color: #111827; background: transparent !important; }
+/* Document sélectionné : fond marqué et barre à gauche (ligne entière avec :has, sinon l'item seul) */
+.gwt-Tree .gwt-TreeItem.gwt-TreeItem-selected { background: #d6e6fa !important; }
+.gwt-Tree div[title]:has(.gwt-TreeItem-selected) { background: #d6e6fa; border-left-color: #2f5aa8; }
+.gwt-Tree .gwt-TreeItem-selected .mc-name { font-weight: bold; }
+
+/* Dossier en gris, nom du fichier lisible */
+.mc-dir { color: #5b6678; font-size: 12.5px; }
+.mc-name { color: #111827; }
+
+/* Quand la place manque, c'est le dossier qui se raccourcit d'abord, par le début (la fin du chemin informe) ;
+   le nom du fichier ne se tronque jamais : la barre horizontale apparaît si lui seul dépasse */
+.gwt-Tree .gwt-TreeItem[data-mc="1"] { display: flex !important; align-items: center; min-width: 0; }
+.mc-dir { flex: 0 1000 auto; min-width: 1.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; unicode-bidi: plaintext; text-align: left; }
+.mc-name { flex: 0 0 auto; white-space: nowrap; }
+/* Barres de défilement de la liste seulement si besoin */
+table.doclist div[style*="overflow: scroll"] { overflow: auto !important; }
+
+/* Textes source et cible : marge intérieure, passage trouvé en jaune (sélection, même sans le focus) */
+textarea.gwt-Textarea { padding: 6px 8px !important; box-sizing: border-box !important; }
+textarea.gwt-Textarea::selection { background: #ffe58f; color: #111; }
+
+/* Barre de boutons au-dessus de chaque texte : passe à la ligne quand la colonne est étroite,
+   au lieu d'élargir le texte au-delà de la fenêtre */
+table.mc-bar { display: block; width: 0; min-width: 100%; }
+table.mc-bar > tbody { display: block; }
+table.mc-bar > tbody > tr { display: flex; flex-wrap: wrap; }
+table.mc-bar > tbody > tr > td { display: block; }
+
+/* Onglets du haut (Text Aligner, Self-Quote Detector) : liens vers les applications, barre refaite,
+   largeur fixe, texte lisible. La barre SmartClient d'origine reste dans la page, cachée. */
+.mc-tabs { display: flex; gap: 6px; padding: 5px 0 0 6px; }
+.mc-tab {
+  display: block; width: 190px; height: 32px; line-height: 30px; box-sizing: border-box; text-align: center; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.55); border-bottom: none; border-radius: 7px 7px 0 0;
+  background: rgba(255,255,255,.14); color: #fff;
+  font: 600 13.5px/30px Arial, Helvetica, sans-serif; letter-spacing: .2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mc-tab:hover { background: rgba(255,255,255,.28); color: #fff; text-decoration: none; }
+.mc-tab.on, .mc-tab.on:hover { background: #fff; color: #2f5aa8; border-color: #fff; }
+.mc-tab:focus { outline: none; }
+.mc-tab:focus-visible { box-shadow: inset 0 0 0 2px #99bbe8; }
+.mc-off { height: 0 !important; overflow: hidden !important; visibility: hidden; }
+
+/* Bouton Resize de GWT : remplacé par le recalcul automatique (mycat-plus.js) */
+.mc-hidden { display: none !important; }
+
+/* Après le Resize de GWT, la page dépasse la fenêtre de 1 px : table de la barre d'état à 30 px plus les 2 px
+   de bordure de son panneau. Un pixel de moins, et plus de barre de défilement verticale pour rien. */
+table.statusPanel { height: 29px !important; }
+
+/* Indicateur d'attente : barre animée en haut de page (mycat-plus.js, busy) */
+.mc-busy { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 99999; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: linear-gradient(90deg, #ffd666 0%, #fff7d6 50%, #ffd666 100%); background-size: 200% 100%; }
+.mc-busy.on { opacity: 1; animation: mc-slide .9s linear infinite; }
+@keyframes mc-slide { from { background-position: 200% 0; } to { background-position: 0 0; } }
+body.mc-wait, body.mc-wait * { cursor: progress !important; }
