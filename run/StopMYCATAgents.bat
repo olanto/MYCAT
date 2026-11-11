@@ -1,10 +1,6 @@
-
-call  C:\MYCAT\run\SetFileName.bat
-
-C:
-cd "C:\MYCAT\"
-
+call C:\MYCAT\run\mycat-env.bat
+call C:\MYCAT\run\SetFileName.bat
+cd /d "%MYCAT_HOME%"
 taskkill /F /IM soffice.bin
 taskkill /F /IM soffice.exe
-
-java -Dfile.encoding=UTF-8 -Xmx200m -Djava.rmi.server.useCodebaseOnly=false  -Djava.rmi.server.codebase="file:///C:/MYCAT/dist/myCAT.jar" -Djava.security.policy="file:///C:/MYCAT/rmi.policy"  -classpath "./dist/myCat.jar" org.olanto.mycat.main.StopAgent > "C:\MYCAT\logs\v-cats_stop_logs-%filename%.txt"
+"%JAVA_EXE%" %MEM_STOP% %RMI_OPTS% -classpath "./dist/myCat.jar" org.olanto.mycat.main.StopAgent > "%MYCAT_HOME%\logs\v-cats_stop_logs-%filename%.txt"

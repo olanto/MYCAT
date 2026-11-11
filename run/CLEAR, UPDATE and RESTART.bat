@@ -1,4 +1,5 @@
-net stop tomcat9
+call C:\MYCAT\run\mycat-env.bat
+net stop %TOMCAT_SERVICE%
 
 call C:\MYCAT\run\StopMYCATAgents.bat
 

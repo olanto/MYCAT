@@ -1,9 +1,7 @@
-C:
-cd C:\MYCAT
+call C:\MYCAT\run\mycat-env.bat
+cd /d "%MYCAT_HOME%"
 rmdir data /s /q
 mkdir data
-xcopy /S C:\MYCAT\template\data C:\MYCAT\data
-
-java -Dfile.encoding=UTF-8 -Xmx2000m -Djava.rmi.server.useCodebaseOnly=false -Djava.rmi.server.codebase="file:///C:/MYCAT/dist/myCAT.jar" -Djava.security.policy="file:///C:/MYCAT/rmi.policy"  -classpath "./dist/myCat.jar" org.olanto.mycat.main.CreateAllServers
-
+xcopy /S "%MYCAT_HOME%\template\data" "%MYCAT_HOME%\data"
+"%JAVA_EXE%" %MEM_AGENTS% %RMI_OPTS% -classpath "./dist/myCat.jar" org.olanto.mycat.main.CreateAllServers
 pause

@@ -1,8 +1,7 @@
-call  C:\MYCAT\run\SetFileName.bat
-
-cd "C:\MYCAT"
-net stop tomcat9
-net start tomcat9
-##java -Dfile.encoding=UTF-8 -Xmx2000m -Djava.rmi.server.codebase="file:///C:/MYCAT/dist/myCAT.jar" -Djava.security.policy="file:///C:/MYCAT/rmi.policy"  -classpath "./dist/myCat.jar" org.olanto.mycat.main.RunAllServers2 > "C:\MYCAT\logs\v-cats_start_logs-%filename%.txt"
-start /high C:\MYCAT\run\StartMYCATCMD.bat "C:\MYCAT\logs\v-cats_start_logs-%filename%.txt"
+call C:\MYCAT\run\mycat-env.bat
+call C:\MYCAT\run\SetFileName.bat
+cd /d "%MYCAT_HOME%"
+net stop %TOMCAT_SERVICE%
+net start %TOMCAT_SERVICE%
+start /high C:\MYCAT\run\StartMYCATCMD.bat "%MYCAT_HOME%\logs\v-cats_start_logs-%filename%.txt"
 exit
