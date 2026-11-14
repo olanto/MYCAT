@@ -1,0 +1,155 @@
+# myCAT 5.0.0: installation guide (Windows Server)
+
+This guide installs myCAT 5.0.0 on a new Windows server and moves an existing corpus and index to it. Following it takes about one hour, plus the time needed to copy the corpus.
+
+## 1. What changes in 5.0.0
+
+- **Java:** Microsoft Build of OpenJDK 25 (64-bit) replaces Oracle Java 8.
+- **Tomcat:** Apache Tomcat 11.0 replaces Tomcat 9.
+- **OpenOffice:** Apache OpenOffice 4.1.17 (32-bit). It is only used to convert `.doc` files.
+- **Scripts:** one `run` folder. All paths and options are in a single file, `run\mycat-env.bat`. The duplicate folders `run7`, `run8`, `run9`, `shell7` and `shell8` are gone.
+- **Interface:** the document list can be resized by dragging, the layout is remembered per user in the browser, the text panels follow the window size, and the version is shown next to the tabs.
+
+What does not change:
+
+- The corpus folder, the extracted texts and the index. They are copied as they are. No reconversion and no reindexing.
+- The configuration files in `config\`.
+- The addresses of the two applications, `/TranslationText/` and `/mySelfQD/`.
+- IIS and .NET are not needed.
+
+## 2. Validated environment
+
+myCAT 5.0.0 was validated on this configuration:
+
+- Windows Server 2022 Standard, fully updated
+- Microsoft Build of OpenJDK 25.0.5.0.2, 64-bit
+- Apache Tomcat 11.0.27
+- Apache OpenOffice 4.1.17, 32-bit
+
+On this configuration, the conversion output of the test corpus (doc, docx, pdf, xml, six languages) is identical byte for byte to the output of the previous Java 8 installation.
+
+## 3. Before the installation
+
+Have these ready on the new server:
+
+1. An account with local administrator rights.
+2. `microsoft-jdk-25.0.5.0.2-windows-x64.msi`, from https://learn.microsoft.com/java/openjdk/download
+3. `apache-tomcat-11.0.27-windows-x64.zip`, from https://tomcat.apache.org/download-11.cgi (or the archive site for this exact version)
+4. The Apache OpenOffice 4.1.17 installer for Windows, from https://www.openoffice.org/download/
+5. `myCAT-5.0.0.zip`, the delivery package. `SHA256SUMS.txt` inside it lists the checksums of the application files.
+6. From the current server: a copy of `C:\MYCAT\corpus`, `C:\MYCAT\data` and `C:\MYCAT\config`. The corpus and the index can be large, so copy them ahead of time.
+
+The current server is not modified at any step. It stays available as a fallback until the switch.
+
+## 4. Installation
+
+### Step 1. Java
+
+Run the OpenJDK 25 MSI with the default options. Java is installed in:
+
+```
+C:\Program Files\Microsoft\jdk-25
+```
+
+No `JAVA_HOME` and no `PATH` change are required. myCAT reads the Java location from `mycat-env.bat`.
+
+### Step 2. OpenOffice
+
+Run the OpenOffice 4.1.17 installer with the default options. It is installed in:
+
+```
+C:\Program Files (x86)\OpenOffice 4
+```
+
+### Step 3. The myCAT folder
+
+1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to `C:\MYCAT`. The location must be exactly `C:\MYCAT`: the configuration files use this path.
+2. Copy `corpus` and `data` from the current server into `C:\MYCAT`.
+3. Replace `C:\MYCAT\config` with the `config` folder of the current server, so that local settings (collections, glossaries, interface options) are kept.
+4. Open `C:\MYCAT\run\mycat-env.bat` and check the three locations. Change them only if the software was installed elsewhere:
+
+```
+set "JAVA_EXE=C:\Program Files\Microsoft\jdk-25\bin\java.exe"
+set "PATH=C:\Program Files\Microsoft\jdk-25\bin;%PATH%"
+set "OFFICE_HOME=C:\Program Files (x86)\OpenOffice 4"
+```
+
+The same file holds the memory settings (`MEM_AGENTS`, `MEM_CONVERSION`) and the name of the Tomcat service (`TOMCAT_SERVICE=tomcat11`). If the current server uses more memory for the agents, report the value here.
+
+### Step 4. Tomcat
+
+1. Unzip Tomcat to:
+
+```
+C:\Program Files\Apache Software Foundation\Tomcat 11.0.27
+```
+
+2. Replace `conf\server.xml` with `tomcat\conf\server.xml` from the package. It differs from the original file on two points: HTTP listens on port 80, and an AJP connector listens on port 8009, on `127.0.0.1` only.
+3. In `webapps`, delete the `examples` and `host-manager` folders.
+4. Copy the folder `tomcat\documentation` from the package to `webapps\ROOT\documentation`. These are the three help files opened by the Help buttons.
+5. Create the folder `webapps-javaee` next to `webapps`, and copy into it the two files `TranslationText.war` and `mySelfQD.war` from `C:\MYCAT\dist`.
+6. Install the Windows service. In a command prompt opened as administrator:
+
+```
+cd "C:\Program Files\Apache Software Foundation\Tomcat 11.0.27\bin"
+set "JAVA_HOME=C:\Program Files\Microsoft\jdk-25"
+set "CATALINA_HOME=C:\Program Files\Apache Software Foundation\Tomcat 11.0.27"
+service.bat install Tomcat11
+```
+
+The service name must be `Tomcat11`, the name used in `mycat-env.bat`. Leave it on manual start: the myCAT scripts start and stop it.
+
+Why `webapps-javaee`: the two web applications were built for the previous servlet API. At its first start, Tomcat 11 converts everything placed in `webapps-javaee` and deploys the result in `webapps`. This takes about 25 seconds, once. Never copy the `.war` files directly into `webapps`.
+
+### Step 5. First start
+
+Run as administrator:
+
+```
+C:\MYCAT\run\StartMYCATAgents.bat
+```
+
+The script restarts Tomcat and starts the myCAT agents (index and alignment servers). The agents write their log in `C:\MYCAT\logs\v-cats_start_logs-<date>.txt`.
+
+### Step 6. Scheduled tasks
+
+Create the same tasks as on the current server, running as `SYSTEM`:
+
+- **At system startup:** `C:\MYCAT\run\StartMYCATAgents.bat`
+- **Every night:** `C:\MYCAT\run\UPDATE and RESTART.bat`. It converts the new documents found in `corpus\docs`, adds them to the index, then restarts the agents and Tomcat.
+
+If the corpus is fed from a network share, recreate that step as it is today.
+
+## 5. Checks
+
+1. `http://localhost/TranslationText/` opens, and **myCAT 5.0.0** is displayed next to the tabs.
+2. A search returns documents. Opening one shows the source and target texts, with the passage highlighted.
+3. The document list on the left can be made wider by dragging its right edge, and keeps its width after a reload.
+4. `http://localhost/mySelfQD/` opens. Uploading a `.docx` returns a result.
+5. The Help button opens the PDF guide.
+6. Put one new `.doc` and one new `.docx` in `corpus\docs`, run `UPDATE and RESTART.bat`, and find them with a search. The `.doc` proves that OpenOffice is called correctly.
+7. The same pages open from a workstation, through the usual address.
+
+Listening ports after a correct start: 80 (Tomcat), 8009 on `127.0.0.1` (AJP) and 1099 (myCAT agents).
+
+## 6. Which script to run
+
+- `UPDATE and RESTART.bat`: normal update. New documents are converted, segmented and indexed, then everything restarts.
+- `CLEAR, UPDATE and RESTART.bat`: full rebuild. It erases the extracted texts, the index and the alignment map, then rebuilds everything. To start from zero, also empty `corpus\source` and `corpus\bad` first.
+- `StartMYCATAgents.bat`: starts the agents and restarts Tomcat.
+- `StopMYCATAgents.bat`: stops the agents.
+- `RESTART.bat`: stops, then starts the agents.
+
+The other scripts in `run` are called by these. `run\LISEZ-MOI.txt` has the full list.
+
+## 7. Notes
+
+- **Reverse proxy:** if a web server on the same machine forwards requests to Tomcat with AJP, it reaches port 8009 without a secret. The connector only accepts local connections. If the proxy runs on another machine, point it to HTTP port 80.
+- **Port 1099:** the myCAT agents listen on all network interfaces. Only Tomcat, on the same machine, needs this port. Block it from outside with the Windows firewall.
+- **Tomcat log:** one error about the REST servlet (Jersey) and one warning about `antiJARLocking` appear at start. Both were already present with Tomcat 9 and have no effect on the two applications.
+- **Changing Java later:** install the new JDK, change the two Java lines in `mycat-env.bat`, and update the JVM of the service with `tomcat11.exe //US//Tomcat11 --Jvm "<new jdk>\bin\server\jvm.dll"`.
+- **XML documents:** the XML converter starts `java` from the `PATH`. `mycat-env.bat` puts JDK 25 first in the `PATH` for the myCAT scripts, so no system-wide setting is needed.
+
+## 8. Going back
+
+Nothing on the current server is changed by this installation. To go back, keep users on the current server, or point the address back to it. Documents added to the new server after the switch must then be copied to `corpus\docs` of the current server.
