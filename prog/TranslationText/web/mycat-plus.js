@@ -4,6 +4,7 @@
    Tout est repéré par la structure du DOM, jamais par les identifiants x-auto-NN ni par les textes
    traduits. Si quelque chose ne colle pas, chaque bloc se tait et l'interface d'origine reste. */
 (function () {
+  var VERSION = '5.0.0'; // version de la livraison myCAT, affichée à droite des onglets
   var APP = (location.pathname.split('/')[1] || 'mycat').toLowerCase();
   var KEY = 'mycat.' + APP + '.listWidth', MIN = 180, MAX = 1200, COL_MIN = 260;
   function pref(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -71,6 +72,7 @@
       bar.appendChild(a);
     });
     if (!bar.children.length) return;
+    var v = document.createElement('span'); v.className = 'mc-version'; v.textContent = 'myCAT ' + VERSION; bar.appendChild(v);
     var orig = wrap.firstElementChild;
     wrap.insertBefore(bar, orig);
     if (orig) orig.classList.add('mc-off');

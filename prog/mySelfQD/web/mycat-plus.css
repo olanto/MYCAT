@@ -51,6 +51,7 @@ table.mc-bar > tbody > tr > td { display: block; }
 /* Onglets du haut (Text Aligner, Self-Quote Detector) : liens vers les applications, barre refaite,
    largeur fixe, texte lisible. La barre SmartClient d'origine reste dans la page, cachée. */
 .mc-tabs { display: flex; gap: 6px; padding: 5px 0 0 6px; }
+.mc-version { align-self: center; padding-left: 10px; color: rgba(255,255,255,.75); font: 12px Arial, Helvetica, sans-serif; white-space: nowrap; }
 .mc-tab {
   display: block; width: 190px; height: 32px; line-height: 30px; box-sizing: border-box; text-align: center; text-decoration: none;
   border: 1px solid rgba(255,255,255,.55); border-bottom: none; border-radius: 7px 7px 0 0;
