@@ -46,15 +46,13 @@ The current server is not modified at any step. It stays available as a fallback
 
 ### Step 1. Java
 
-Run the OpenJDK 25 MSI as administrator. Its default folder is `C:\Program Files\Microsoft\jdk-25.0.5.21-hotspot`: change it to `C:\Program Files\Microsoft\jdk-25\` during the setup, or install from a command prompt opened as administrator:
+Run the OpenJDK 25 MSI. On the **Custom Setup** screen, click **Browse** and change the installation folder to:
 
 ```
-msiexec /i microsoft-jdk-25.0.5.0.2-windows-x64.msi INSTALLDIR="C:\Program Files\Microsoft\jdk-25\" /qn
+C:\Program Files\Microsoft\jdk-25\
 ```
 
-Check that `C:\Program Files\Microsoft\jdk-25\bin\java.exe` exists before going on.
-
-The installer adds Java to the system `PATH`. myCAT does not need it: it reads the Java location from `mycat-env.bat`.
+This is the only option to change. The default folder has a longer name, which myCAT and Tomcat would not find.
 
 ### Step 2. OpenOffice
 
