@@ -7,7 +7,7 @@ This guide installs myCAT 5.0.0 on a new Windows server and moves an existing co
 - **Java:** Microsoft Build of OpenJDK 25 (64-bit) replaces Oracle Java 8.
 - **Tomcat:** Apache Tomcat 11.0 replaces Tomcat 9.
 - **OpenOffice:** Apache OpenOffice 4.1.17 (32-bit). It is only used to convert `.doc` files.
-- **Scripts:** one `run` folder. All paths and options are in a single file, `run\mycat-env.bat`. The duplicate folders `run7`, `run8`, `run9`, `shell7` and `shell8` are gone.
+- **Scripts:** one `run` folder. All paths and options are in a single file, `run\mycat-env.bat`.
 - **Interface:** the document list can be resized by dragging, the layout is remembered per user in the browser, the text panels follow the window size, and the version is shown next to the tabs.
 
 What does not change:
