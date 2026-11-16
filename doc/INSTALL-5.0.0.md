@@ -63,6 +63,14 @@ Run the OpenOffice 4.1.17 installer with the default options. It is installed in
 C:\Program Files (x86)\OpenOffice 4
 ```
 
+Then delete the Python folder of OpenOffice:
+
+```
+C:\Program Files (x86)\OpenOffice 4\program\python-core-2.7.18
+```
+
+This removes the Python runtime shipped with OpenOffice, so that Python macros cannot run. myCAT does not use it: the conversion of `.doc` files works without it.
+
 ### Step 3. The myCAT folder
 
 1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to the disk chosen for myCAT, for example `C:\MYCAT` or `D:\MYCAT`. The folder name must not contain spaces. This guide writes `C:\MYCAT`: if myCAT is in another folder, use that folder in every path and command of this guide.
@@ -96,7 +104,7 @@ C:\Program Files\Apache Software Foundation\Tomcat 11.0.27
 ```
 
 2. Replace `conf\server.xml` with `tomcat\conf\server.xml` from the package. It differs from the original file on two points: HTTP listens on port 80, and an AJP connector listens on port 8009, on `127.0.0.1` only.
-3. In `webapps`, delete the `examples` and `host-manager` folders.
+3. In `webapps`, delete the folders `examples`, `host-manager`, `manager` and `docs`. Keep `ROOT`. myCAT does not use the Tomcat administration applications.
 4. Copy the folder `tomcat\documentation` from the package to `webapps\ROOT\documentation`. These are the three help files opened by the Help buttons.
 5. Create the folder `webapps-javaee` next to `webapps`, and copy into it the two files `TranslationText.war` and `mySelfQD.war` from `C:\MYCAT\dist`.
 6. Install the Windows service. In a command prompt opened as administrator:
@@ -189,6 +197,23 @@ The other scripts in `run` are called by these. `run\README.txt` has the full li
 - **Changing Java later:** install the new JDK, change the two Java lines in `mycat-env.bat`, and update the JVM of the service with `tomcat11.exe //US//Tomcat11 --Jvm "<new jdk>\bin\server\jvm.dll"`.
 - **XML documents:** the XML converter starts `java` from the `PATH`. `mycat-env.bat` puts JDK 25 first in the `PATH` for the myCAT scripts, so no system-wide setting is needed.
 
-## 8. Going back
+## 8. Security summary
+
+What this installation exposes, and what it closes:
+
+- **Open to the network:** port 80 only (HTTP, the two applications and the help files).
+- **Local only:** ports 8009 (AJP) and 8005 (Tomcat shutdown) listen on `127.0.0.1`. Port 1099 (myCAT agents) listens on all interfaces but is not opened in the firewall.
+- **Removed:** the Tomcat applications `examples`, `host-manager`, `manager` and `docs`, and the Python runtime of OpenOffice.
+- **No Tomcat user:** `conf\tomcat-users.xml` is the empty original file.
+- **Java:** no Oracle Java. Microsoft Build of OpenJDK 25 receives free quarterly security updates.
+
+Points to review with your security team:
+
+- The Tomcat service runs as `LocalSystem`, which it needs to convert the applications at first start.
+- The applications are served in HTTP. Use your reverse proxy for HTTPS.
+- The two web applications embed older libraries. Updating them means rebuilding the applications, which is a separate project.
+
+## 9. Going back
+
 
 Nothing on the current server is changed by this installation. To go back, keep users on the current server, or point the address back to it. Documents added to the new server after the switch must then be copied to `corpus\docs` of the current server.
