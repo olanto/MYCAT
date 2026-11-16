@@ -1,15 +1,14 @@
-call C:\MYCAT\run\mycat-env.bat
-C:
-CD C:\MYCAT\run
+call "%~dp0mycat-env.bat"
+cd /d "%MYCAT_HOME%\run"
 net stop %TOMCAT_SERVICE%
 
-call C:\MYCAT\run\StopMYCATAgents.bat
-call C:\MYCAT\run\conversion.bat
-call C:\MYCAT\run\segmentation.bat
-call C:\MYCAT\run\UpdateIndexAndMap.bat
+call "%MYCAT_HOME%\run\StopMYCATAgents.bat"
+call "%MYCAT_HOME%\run\conversion.bat"
+call "%MYCAT_HOME%\run\segmentation.bat"
+call "%MYCAT_HOME%\run\UpdateIndexAndMap.bat"
 
-call C:\MYCAT\run\ZipData.bat
-call C:\MYCAT\run\cleanLogAndSave.bat
+call "%MYCAT_HOME%\run\ZipData.bat"
+call "%MYCAT_HOME%\run\cleanLogAndSave.bat"
 
 
-start  C:\MYCAT\run\StartMYCATAgents.bat
+start "" /d "%MYCAT_HOME%\run" StartMYCATAgents.bat

@@ -1,2 +1,3 @@
-call  C:\MYCAT\run\StopMYCATAgents.bat
-start  C:\MYCAT\run\StartMYCATAgents.bat
+call "%~dp0mycat-env.bat"
+call "%MYCAT_HOME%\run\StopMYCATAgents.bat"
+start "" /d "%MYCAT_HOME%\run" StartMYCATAgents.bat

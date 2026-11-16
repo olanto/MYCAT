@@ -1,5 +1,5 @@
-call  C:\MYCAT\run\SetFileName.bat
+call "%~dp0mycat-env.bat"
+call "%MYCAT_HOME%\run\SetFileName.bat"
 
-C:
-cd "C:\MYCAT\"
-"C:\Program Files\7-Zip\7z.exe" a -t7z "C:\MYCAT\SAVE\data-%filename%.7z" "C:\MYCAT\DATA"
+cd /d "%MYCAT_HOME%"
+"%SEVENZIP_EXE%" a -t7z "%MYCAT_HOME%\SAVE\data-%filename%.7z" "%MYCAT_HOME%\DATA"

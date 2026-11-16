@@ -1,5 +1,5 @@
-call C:\MYCAT\run\mycat-env.bat
-call C:\MYCAT\run\SetFileName.bat
+call "%~dp0mycat-env.bat"
+call "%MYCAT_HOME%\run\SetFileName.bat"
 cd /d "%MYCAT_HOME%"
 taskkill /F /IM soffice.bin
 taskkill /F /IM soffice.exe

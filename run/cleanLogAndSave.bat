@@ -1,2 +1,3 @@
-forfiles /P "C:\MYCAT\logs" /D -30 /C "cmd /c DEL /Q @FILE"
-forfiles /P "C:\MYCAT\SAVE" /D -2 /C "cmd /c DEL /Q @FILE"
+call "%~dp0mycat-env.bat"
+forfiles /P "%MYCAT_HOME%\logs" /D -30 /C "cmd /c DEL /Q @FILE"
+forfiles /P "%MYCAT_HOME%\SAVE" /D -2 /C "cmd /c DEL /Q @FILE"

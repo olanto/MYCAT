@@ -1,14 +1,14 @@
-C:
-cd C:\MYCAT\corpus
-rmdir txt /s /q
-mkdir txt
-xcopy /S C:\MYCAT\template\txt C:\MYCAT\corpus\txt
-rem rmdir source /s /q
-rem mkdir source
-rem rmdir bad /s /q
-rem mkdir bad
-cd C:\MYCAT
-rmdir TEMP /s /q
-mkdir TEMP
-rmdir logs /s /q
-mkdir logs
+call "%~dp0mycat-env.bat"
+cd /d "%MYCAT_HOME%\corpus"
+rmdir "%MYCAT_HOME%\corpus\txt" /s /q
+mkdir "%MYCAT_HOME%\corpus\txt"
+xcopy /S "%MYCAT_HOME%\template\txt" "%MYCAT_HOME%\corpus\txt"
+rem rmdir "%MYCAT_HOME%\corpus\source" /s /q
+rem mkdir "%MYCAT_HOME%\corpus\source"
+rem rmdir "%MYCAT_HOME%\corpus\bad" /s /q
+rem mkdir "%MYCAT_HOME%\corpus\bad"
+cd /d "%MYCAT_HOME%"
+rmdir "%MYCAT_HOME%\TEMP" /s /q
+mkdir "%MYCAT_HOME%\TEMP"
+rmdir "%MYCAT_HOME%\logs" /s /q
+mkdir "%MYCAT_HOME%\logs"

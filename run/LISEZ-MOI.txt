@@ -1,5 +1,5 @@
-MYCAT : quel script lancer (C:\MYCAT\run)
-=========================================
+MYCAT : quel script lancer (dossier run)
+========================================
 
 Versions : Windows Server 2022, Microsoft OpenJDK 25 (64 bits), Tomcat 11.0.27 (service Tomcat11),
 OpenOffice 4.1.17 (32 bits).
@@ -7,6 +7,8 @@ OpenOffice 4.1.17 (32 bits).
 Tous les chemins et options sont dans un seul fichier : mycat-env.bat
 Changer de Java, d'OpenOffice ou de service Tomcat : modifier mycat-env.bat uniquement.
 Aucune variable d'environnement Windows n'est nécessaire (ni JAVA_HOME, ni PATH).
+Le dossier MYCAT est trouvé tout seul (dossier parent de run) : C:\MYCAT, D:\MYCAT, etc.
+Après copie dans un autre dossier que C:\MYCAT : lancer une fois SetMycatPath.bat (chemins de config).
 
 A LANCER
   UPDATE and RESTART.bat          Mise à jour normale : nouveaux documents de corpus\docs convertis,
@@ -22,6 +24,7 @@ APPELES PAR LES SCRIPTS CI-DESSUS (pas besoin de les lancer seuls)
   ZipData.bat, cleanLogAndSave.bat, delete conversion and segmentation.bat, delete index and map.bat
 
 OUTILS
+  SetMycatPath.bat                Écrit le dossier MYCAT dans config\*.xml et plugins\ (après un déplacement).
   CreateIndexAndMap.bat, CreateANewTemplateDataEmpy.bat, RestoreTemplateData.bat, SelfQD.bat, StartISALIVE.bat
 
-Journaux : C:\MYCAT\logs
+Journaux : dossier logs de MYCAT

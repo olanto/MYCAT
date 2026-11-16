@@ -1,7 +1,7 @@
-C:
-cd C:\MYCAT\template
-rmdir data_empty /s /q
-mkdir data_empty 
-xcopy /S C:\MYCAT\data C:\MYCAT\template\data_empty
+call "%~dp0mycat-env.bat"
+cd /d "%MYCAT_HOME%\template"
+rmdir "%MYCAT_HOME%\template\data_empty" /s /q
+mkdir "%MYCAT_HOME%\template\data_empty"
+xcopy /S "%MYCAT_HOME%\data" "%MYCAT_HOME%\template\data_empty"
 
 pause
