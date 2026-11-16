@@ -8,7 +8,7 @@ This guide installs myCAT 5.0.0 on a new Windows server and moves an existing co
 - **Tomcat:** Apache Tomcat 11.0 replaces Tomcat 9.
 - **OpenOffice:** Apache OpenOffice 4.1.17 (32-bit). It is only used to convert `.doc` files.
 - **Scripts:** one `run` folder. All paths and options are in a single file, `run\mycat-env.bat`.
-- **Any disk:** myCAT can be installed in `C:\MYCAT`, `D:\MYCAT` or another folder. The scripts find their own folder, nothing has to be edited.
+- **Any disk:** myCAT can be installed in `C:\MYCAT`, `D:\MYCAT` or another folder. The folder is one line in `mycat-env.bat`.
 - **Interface:** the document list can be resized by dragging, the layout is remembered per user in the browser, the text panels follow the window size, and the version is shown next to the tabs.
 
 What does not change:
@@ -65,11 +65,16 @@ C:\Program Files (x86)\OpenOffice 4
 
 ### Step 3. The myCAT folder
 
-1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to the disk chosen for myCAT, for example `C:\MYCAT` or `D:\MYCAT`. The folder name must not contain spaces. This guide writes `C:\MYCAT`: if myCAT is in another folder, use that folder in every path and command of this guide. The scripts of `run` find their folder by themselves.
+1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to the disk chosen for myCAT, for example `C:\MYCAT` or `D:\MYCAT`. The folder name must not contain spaces. This guide writes `C:\MYCAT`: if myCAT is in another folder, use that folder in every path and command of this guide.
 2. Copy `corpus` and `data` from the current server into `C:\MYCAT`.
 3. Replace `C:\MYCAT\config` with the `config` folder of the current server, so that local settings (collections, glossaries, interface options) are kept.
-4. Only if the `config` folder does not name the folder where myCAT now is (for example a configuration written for `C:/MYCAT`, installed in `D:\MYCAT`): run `run\SetMycatPath.bat` as administrator. It writes the myCAT folder in all the `.xml` files of `config` and `plugins`, and lists the files it changed. If the current server already uses the same folder as the new one, skip this step.
-5. Open `C:\MYCAT\run\mycat-env.bat` and check the three locations. Change them only if the software was installed elsewhere:
+4. Open `C:\MYCAT\run\mycat-env.bat` in Notepad. Write the myCAT folder on its first setting:
+
+```
+set "MYCAT_HOME=D:\MYCAT"
+```
+
+Then check the three locations below it. Change them only if the software was installed elsewhere:
 
 ```
 set "JAVA_EXE=C:\Program Files\Microsoft\jdk-25\bin\java.exe"
@@ -78,6 +83,8 @@ set "OFFICE_HOME=C:\Program Files (x86)\OpenOffice 4"
 ```
 
 The same file holds the memory settings (`MEM_AGENTS`, `MEM_CONVERSION`) and the name of the Tomcat service (`TOMCAT_SERVICE=tomcat11`). If the current server uses more memory for the agents, report the value here.
+
+5. Only if the `config` folder does not name the folder where myCAT now is (for example a configuration written for `C:/MYCAT`, installed in `D:\MYCAT`): run `run\SetMycatPath.bat` as administrator. It writes the myCAT folder in all the `.xml` files of `config` and `plugins`, and lists the files it changed. If the current server already uses the same folder as the new one, skip this step.
 
 ### Step 4. Tomcat
 
@@ -175,8 +182,8 @@ The other scripts in `run` are called by these. `run\LISEZ-MOI.txt` has the full
 - **Reverse proxy:** if a web server on the same machine forwards requests to Tomcat with AJP, it reaches port 8009 without a secret. The connector only accepts local connections. If the proxy runs on another machine, point it to HTTP port 80.
 - **Port 1099:** the myCAT agents listen on all network interfaces. Only Tomcat, on the same machine, needs this port. The Windows firewall blocks it from outside by default. Do not add a rule for it.
 - **Tomcat log:** one error about the REST servlet (Jersey) and one warning about `antiJARLocking` appear at start. Both were already present with Tomcat 9 and have no effect on the two applications.
-- **myCAT folder:** the scripts of `run` take the myCAT folder from their own location (the folder that contains `run`). `StartMYCATAgents.bat` gives this folder to the Tomcat service each time it starts it, so no Windows setting is needed. To force another folder, edit the `MYCAT_HOME` line in `mycat-env.bat`.
-- **Moving an existing installation to another folder:** the index stores the full path of each document. After a move (for example from `C:\MYCAT` to `D:\MYCAT`), run `SetMycatPath.bat`, update the two scheduled tasks, then run `CLEAR, UPDATE and RESTART.bat` once. Copying `corpus` and `data` between two servers that use the same folder needs no rebuild.
+- **myCAT folder:** it is set on one line, `MYCAT_HOME`, in `mycat-env.bat`. All the scripts read it there. `StartMYCATAgents.bat` gives it to the Tomcat service each time it starts it, so no Windows setting is needed.
+- **Moving an existing installation to another folder:** the index stores the full path of each document. After a move (for example from `C:\MYCAT` to `D:\MYCAT`), change `MYCAT_HOME`, run `SetMycatPath.bat`, update the two scheduled tasks, then run `CLEAR, UPDATE and RESTART.bat` once. Copying `corpus` and `data` between two servers that use the same folder needs no rebuild.
 - **7-Zip:** its location is set in `mycat-env.bat` (`SEVENZIP_EXE`).
 - **Changing Java later:** install the new JDK, change the two Java lines in `mycat-env.bat`, and update the JVM of the service with `tomcat11.exe //US//Tomcat11 --Jvm "<new jdk>\bin\server\jvm.dll"`.
 - **XML documents:** the XML converter starts `java` from the `PATH`. `mycat-env.bat` puts JDK 25 first in the `PATH` for the myCAT scripts, so no system-wide setting is needed.

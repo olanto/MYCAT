@@ -8,17 +8,11 @@ rem  no Windows environment variable (JAVA_HOME, PATH) has to be set.
 rem  This file only sets variables: running it alone does nothing visible.
 rem ============================================================================
 
-rem --- myCAT folder -----------------------------------------------------------
-rem Found automatically: the folder that contains this "run" folder
-rem (D:\MYCAT when this file is D:\MYCAT\run\mycat-env.bat).
-rem To force a folder, put "rem" before the "for" line, remove "rem" before
-rem the "set" line and write the folder there (no space, no final "\").
-rem The paths in config\*.xml must name the same folder: run SetMycatPath.bat.
-rem StartMYCATAgents.bat gives this folder to the Tomcat service.
-for %%I in ("%~dp0..") do set "MYCAT_HOME=%%~fI"
-rem set "MYCAT_HOME=D:\MYCAT"
-rem The same folder with "/" instead of "\", for the Java options below.
-set "MYCAT_URL=%MYCAT_HOME:\=/%"
+rem --- myCAT folder : the one line to change when myCAT moves -----------------
+rem Write here the folder where myCAT is installed, for example C:\MYCAT or
+rem D:\MYCAT. No space in the name and no "\" at the end.
+rem The files of config\ must name the same folder (see SetMycatPath.bat).
+set "MYCAT_HOME=C:\MYCAT"
 
 rem --- Java -------------------------------------------------------------------
 rem The Java used by all myCAT scripts (conversion, index, agents).
@@ -55,6 +49,8 @@ rem             the security policy file used by the agents to talk to Tomcat.
 rem OFFICE_OPTS tells the converter where OpenOffice is.
 rem LOG_OPTS    the converter logs (Statistics_log.txt, BadFiles_log.txt...) go to
 rem             the logs folder of MYCAT_HOME, set by run\log4j-mycat.xml.
+rem MYCAT_URL   the myCAT folder written with "/" instead of "\", as Java wants it.
+set "MYCAT_URL=%MYCAT_HOME:\=/%"
 set "LOG_OPTS=-Dmycat.home=%MYCAT_URL% -Dlog4j.configuration=file:///%MYCAT_URL%/run/log4j-mycat.xml"
 set "RMI_OPTS=-Dfile.encoding=UTF-8 -Djava.rmi.server.useCodebaseOnly=false -Djava.rmi.server.codebase=file:///%MYCAT_URL%/dist/myCAT.jar -Djava.security.policy=file:///%MYCAT_URL%/rmi.policy %LOG_OPTS%"
 set "OFFICE_OPTS=-Doffice.home="%OFFICE_HOME%""
