@@ -176,7 +176,7 @@ Listening ports after a correct start: 80 (Tomcat), 8009 on `127.0.0.1` (AJP), 8
 - `StopMYCATAgents.bat`: stops the agents.
 - `RESTART.bat`: stops, then starts the agents.
 
-The other scripts in `run` are called by these. `run\LISEZ-MOI.txt` has the full list.
+The other scripts in `run` are called by these. `run\README.txt` has the full list.
 
 ## 7. Notes
 
