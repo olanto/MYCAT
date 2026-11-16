@@ -77,9 +77,9 @@ This removes the Python library shipped with OpenOffice, so that Python macros c
 
 ### Step 3. The myCAT folder
 
-1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to `C:\MYCAT`.
+1. Unzip `myCAT-5.0.0.zip` and copy its `MYCAT` folder to `C:\MYCAT`. The result must be `C:\MYCAT\dist`, `C:\MYCAT\config` and so on, not `C:\MYCAT\MYCAT`.
 2. Copy `corpus` and `data` from the current server into `C:\MYCAT`.
-3. Replace `C:\MYCAT\config` with the `config` folder of the current server, so that local settings (collections, glossaries, interface options) are kept.
+3. Delete `C:\MYCAT\config`, then copy the `config` folder of the current server in its place, so that local settings (collections, glossaries, interface options) are kept.
 4. Copy the content of the `scripts-for-C` folder of the package (its two folders `run` and `plugins`) into `C:\MYCAT`. These are the scripts written for `C:\MYCAT`. Do not take the other scripts folder of the package.
 5. Open `C:\MYCAT\run\mycat-env.bat` in Notepad. Its first setting is the myCAT folder. It must show:
 
@@ -87,7 +87,7 @@ This removes the Python library shipped with OpenOffice, so that Python macros c
 set "MYCAT_HOME=C:\MYCAT"
 ```
 
-If it shows another folder, the wrong scripts folder was copied: do point 4 again.
+If it shows another folder, the wrong scripts folder was copied: delete `C:\MYCAT\run` and do point 4 again.
 
 Then check the three locations below it. Change them only if the software was installed elsewhere:
 
@@ -116,7 +116,7 @@ C:\Program Files\Apache Software Foundation\Tomcat 11.0.27
 6. Install the Windows service. In a command prompt opened as administrator:
 
 ```
-cd "C:\Program Files\Apache Software Foundation\Tomcat 11.0.27\bin"
+cd /d "C:\Program Files\Apache Software Foundation\Tomcat 11.0.27\bin"
 set "JAVA_HOME=C:\Program Files\Microsoft\jdk-25"
 set "CATALINA_HOME=C:\Program Files\Apache Software Foundation\Tomcat 11.0.27"
 call service.bat install Tomcat11
@@ -125,7 +125,7 @@ sc.exe config Tomcat11 obj= LocalSystem
 
 Type these lines one by one. The last command is required. `service.bat` installs the service under the Local Service account, which cannot write to the Tomcat folder. Without it, Tomcat cannot convert the applications, and both addresses return a 404 error.
 
-The service name must be `Tomcat11`, the name used in `mycat-env.bat`. Leave it on manual start: the myCAT scripts start and stop it.
+The service name must be `Tomcat11`, the name used in `mycat-env.bat` (written `tomcat11` there: Windows ignores the case). Leave it on manual start: the myCAT scripts start and stop it.
 
 Why `webapps-javaee`: the two web applications were built for the previous servlet API. At its first start, Tomcat 11 converts everything placed in `webapps-javaee` and deploys the result in `webapps`. This takes about 25 seconds, once. Never copy the `.war` files directly into `webapps`.
 
@@ -145,7 +145,7 @@ Run as administrator:
 C:\MYCAT\run\StartMYCATAgents.bat
 ```
 
-The script restarts Tomcat and starts the myCAT agents (index and alignment servers). The agents write their log in `C:\MYCAT\logs\v-cats_start_logs-<date>.txt`.
+The script restarts Tomcat and starts the myCAT agents (index and alignment servers) in a new window. Do not close this window: the agents stop with it. After step 6 and a restart of the server, they run without a window. The agents write their log in `C:\MYCAT\logs\v-cats_start_logs-<date>.txt`.
 
 ### Step 6. Scheduled tasks
 
@@ -175,7 +175,7 @@ If the corpus is fed from a network share, recreate that step as it is today.
 3. The document list on the left can be made wider by dragging its right edge, and keeps its width after a reload.
 4. `http://localhost/mySelfQD/` opens. Uploading a `.docx` returns a result.
 5. The Help button opens the PDF guide.
-6. Put one new `.doc` and one new `.docx` in `corpus\docs`, run `UPDATE and RESTART.bat`, and find them with a search. The `.doc` proves that OpenOffice is called correctly.
+6. Put one new `.doc` and one new `.docx` in `corpus\docs`, run `UPDATE and RESTART.bat` as administrator, and find them with a search. The `.doc` proves that OpenOffice is called correctly.
 7. The same pages open from a workstation, through the usual address.
 
 Listening ports after a correct start: 80 (Tomcat), 8009 on `127.0.0.1` (AJP), 8005 on `127.0.0.1` (Tomcat shutdown port) and 1099 (myCAT agents).
