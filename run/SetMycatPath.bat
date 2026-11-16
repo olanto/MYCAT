@@ -10,7 +10,7 @@ rem  Only the files that contain the old folder are changed. Running it twice
 rem  does nothing more. Stop the agents and Tomcat before running it.
 rem ============================================================================
 
-call "%~dp0mycat-env.bat"
+call C:\MYCAT\run\mycat-env.bat
 set "OLD_HOME=%~1"
 if "%OLD_HOME%"=="" set "OLD_HOME=C:\MYCAT"
 echo Old folder: %OLD_HOME%

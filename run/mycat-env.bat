@@ -2,16 +2,18 @@
 rem ============================================================================
 rem  mycat-env.bat : the single place for myCAT paths and options.
 rem
-rem  Every script of this folder starts with "call mycat-env.bat", so a value
+rem  Every script of this folder starts by calling this file, so a value
 rem  changed here applies to all of them. Nothing else has to be edited, and
 rem  no Windows environment variable (JAVA_HOME, PATH) has to be set.
 rem  This file only sets variables: running it alone does nothing visible.
 rem ============================================================================
 
-rem --- myCAT folder : the one line to change when myCAT moves -----------------
-rem Write here the folder where myCAT is installed, for example C:\MYCAT or
-rem D:\MYCAT. No space in the name and no "\" at the end.
-rem The files of config\ must name the same folder (see SetMycatPath.bat).
+rem --- myCAT folder -----------------------------------------------------------
+rem The folder where myCAT is installed. No space in the name, no "\" at the end.
+rem The same folder is written at the top of each script of this folder
+rem ("call C:\MYCAT\run\mycat-env.bat") and in the files of config\.
+rem For D:\MYCAT, use the ready-made scripts of the "for-D-drive" folder of the
+rem delivery package instead of editing them one by one.
 set "MYCAT_HOME=C:\MYCAT"
 
 rem --- Java -------------------------------------------------------------------

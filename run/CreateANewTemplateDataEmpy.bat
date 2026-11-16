@@ -1,4 +1,4 @@
-call "%~dp0mycat-env.bat"
+call C:\MYCAT\run\mycat-env.bat
 cd /d "%MYCAT_HOME%\template"
 rmdir "%MYCAT_HOME%\template\data_empty" /s /q
 mkdir "%MYCAT_HOME%\template\data_empty"

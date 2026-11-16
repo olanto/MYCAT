@@ -7,7 +7,7 @@ OpenOffice 4.1.17 (32 bits).
 Tous les chemins et options sont dans un seul fichier : mycat-env.bat
 Changer de Java, d'OpenOffice ou de service Tomcat : modifier mycat-env.bat uniquement.
 Aucune variable d'environnement Windows n'est nécessaire (ni JAVA_HOME, ni PATH).
-Le dossier MYCAT s'écrit sur une seule ligne de mycat-env.bat : set "MYCAT_HOME=D:\MYCAT"
+Le dossier MYCAT est écrit dans mycat-env.bat (MYCAT_HOME) et en première ligne de chaque script. Le paquet fournit les scripts pour C:\MYCAT et pour D:\MYCAT (dossier for-D-drive).
 Après copie dans un autre dossier que C:\MYCAT : lancer une fois SetMycatPath.bat (chemins de config).
 
 A LANCER

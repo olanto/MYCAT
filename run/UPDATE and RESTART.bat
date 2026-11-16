@@ -1,4 +1,4 @@
-call "%~dp0mycat-env.bat"
+call C:\MYCAT\run\mycat-env.bat
 cd /d "%MYCAT_HOME%\run"
 net stop %TOMCAT_SERVICE%
 
