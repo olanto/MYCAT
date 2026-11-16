@@ -12,7 +12,7 @@ rem --- myCAT folder -----------------------------------------------------------
 rem The folder where myCAT is installed. No space in the name, no "\" at the end.
 rem The same folder is written at the top of each script of this folder
 rem ("call C:\MYCAT\run\mycat-env.bat") and in the files of config\.
-rem For D:\MYCAT, use the ready-made scripts of the "for-D-drive" folder of the
+rem For D:\MYCAT, use the ready-made scripts of the "scripts-for-D" folder of the
 rem delivery package instead of editing them one by one.
 set "MYCAT_HOME=C:\MYCAT"
 

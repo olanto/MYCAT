@@ -9,7 +9,7 @@ To change Java, OpenOffice, memory or the Tomcat service: edit mycat-env.bat onl
 No Windows environment variable is needed (no JAVA_HOME, no PATH).
 
 The myCAT folder is written in mycat-env.bat (MYCAT_HOME) and in the first line of each script.
-The delivery package provides the scripts for C:\MYCAT (this folder) and for D:\MYCAT (folder "for-D-drive").
+The delivery package provides the scripts for C:\MYCAT (folder "scripts-for-C") and for D:\MYCAT (folder "scripts-for-D").
 
 RUN THESE
   UPDATE and RESTART.bat          Normal update: the new documents of corpus\docs are converted,
@@ -27,6 +27,6 @@ CALLED BY THE SCRIPTS ABOVE (no need to run them alone)
 
 TOOLS
   SetMycatPath.bat                Writes the myCAT folder in config\*.xml and plugins\ (after a move).
-  CreateIndexAndMap.bat, CreateANewTemplateDataEmpy.bat, RestoreTemplateData.bat, SelfQD.bat, StartISALIVE.bat
+  CreateIndexAndMap.bat, CreateANewTemplateDataEmpy.bat, RestoreTemplateData.bat, StartISALIVE.bat
 
 Logs: folder "logs" of myCAT
