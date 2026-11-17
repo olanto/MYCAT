@@ -192,14 +192,17 @@
   document.addEventListener('mousedown', function (e) { listFocus = !!(currentBox && currentBox.contains(e.target)); }, true);
   document.addEventListener('keydown', function (e) {
     if (!listFocus || !currentBox) return;
-    if (e.key === 'Tab' || e.key === 'Escape') { listFocus = false; return; }
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    // IE 11 nomme les touches Down, Up et Esc ; keyCode en dernier recours.
+    var k = { Down: 'ArrowDown', Up: 'ArrowUp', Esc: 'Escape' }[e.key] || e.key
+      || { 9: 'Tab', 27: 'Escape', 38: 'ArrowUp', 40: 'ArrowDown' }[e.keyCode];
+    if (k === 'Tab' || k === 'Escape') { listFocus = false; return; }
+    if (k !== 'ArrowDown' && k !== 'ArrowUp') return;
     var t = e.target, tag = t && t.tagName;
     if ((tag === 'INPUT' || tag === 'SELECT') && !currentBox.contains(t)) return;
     e.preventDefault(); e.stopPropagation();
     var items = [].slice.call(currentBox.querySelectorAll('.gwt-TreeItem[data-mc="1"]')), cur = -1;
     items.forEach(function (it, i) { if (it.classList.contains('gwt-TreeItem-selected')) cur = i; });
-    var next = e.key === 'ArrowDown' ? Math.min(items.length - 1, cur + 1) : Math.max(0, cur - 1);
+    var next = k === 'ArrowDown' ? Math.min(items.length - 1, cur + 1) : Math.max(0, cur - 1);
     if (!items.length || next === cur) return;
     selectItem(items[next]);
   }, true);
