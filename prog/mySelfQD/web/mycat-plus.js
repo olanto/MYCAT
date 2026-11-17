@@ -4,6 +4,25 @@
    Tout est repéré par la structure du DOM, jamais par les identifiants x-auto-NN ni par les textes
    traduits. Si quelque chose ne colle pas, chaque bloc se tait et l'interface d'origine reste. */
 (function () {
+  // Internet Explorer 11 (compatibilité IE) : pas de closest(), de remove(), ni de new Event().
+  var EP = window.Element && Element.prototype;
+  if (EP && !EP.matches) EP.matches = EP.msMatchesSelector || EP.webkitMatchesSelector;
+  if (EP && !EP.closest) EP.closest = function (sel) {
+    var el = this;
+    while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentElement || el.parentNode; }
+    return null;
+  };
+  function removeNode(n) { if (n && n.parentNode) n.parentNode.removeChild(n); }
+  function fire(el, type, mouse) {
+    var ev;
+    try { ev = mouse ? new MouseEvent(type, { bubbles: true, cancelable: true, view: window, button: 0 }) : new Event(type, { bubbles: true }); }
+    catch (e) {
+      ev = document.createEvent(mouse ? 'MouseEvents' : 'HTMLEvents');
+      if (mouse) ev.initMouseEvent(type, true, true, window, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+      else ev.initEvent(type, true, true);
+    }
+    el.dispatchEvent(ev);
+  }
   var VERSION = '5.0.0'; // version de la livraison myCAT, affichée à droite des onglets
   var APP = (location.pathname.split('/')[1] || 'mycat').toLowerCase();
   var KEY = 'mycat.' + APP + '.listWidth', MIN = 180, MAX = 1200, COL_MIN = 260;
@@ -34,7 +53,12 @@
   function markBars(L) {
     if (!L.areas.length) return;
     var t = L.areas[0].closest('table'); if (!t) return;
-    [].forEach.call(t.querySelectorAll(':scope > tbody > tr:first-child > td > table'), function (b) { b.classList.add('mc-bar'); });
+    // Sans :scope (inconnu d'IE 11) : tables posées dans les cellules de la première ligne de t.
+    var tb = t.tBodies[0], tr = tb && tb.rows[0];
+    if (!tr) return;
+    [].forEach.call(tr.cells, function (td) {
+      [].forEach.call(td.children, function (b) { if (b.tagName === 'TABLE') b.classList.add('mc-bar'); });
+    });
   }
   function capFor(L) {
     return document.documentElement.clientWidth - L.panel.getBoundingClientRect().left - L.areas.length * (COL_MIN + 30) - 12;
@@ -183,7 +207,7 @@
     // GWT sélectionne sur mousedown, pas sur click : on rejoue la séquence complète.
     var target = it.querySelector('.mc-name') || it;
     ['mousedown', 'mouseup', 'click'].forEach(function (type) {
-      target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window, button: 0 }));
+      fire(target, type, true);
     });
     try { it.scrollIntoView({ block: 'nearest' }); } catch (x) {}
   }
@@ -205,7 +229,7 @@
       var v = pref(key);
       if (v !== null && s.value !== v && [].some.call(s.options, function (o) { return o.value === v; })) {
         s.value = v;
-        s.dispatchEvent(new Event('change', { bubbles: true }));
+        fire(s, 'change', false);
       }
       s.addEventListener('change', function () { pref(key, s.value); });
     });
@@ -285,7 +309,7 @@
     var cs = getComputedStyle(a), s = document.createElement('span');
     s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:' + cs.font;
     s.textContent = '0000000000';
-    document.body.appendChild(s); charW = s.getBoundingClientRect().width / 10 || 8; s.remove();
+    document.body.appendChild(s); charW = s.getBoundingClientRect().width / 10 || 8; removeNode(s);
     return charW;
   }
   function syncCols(a) {
