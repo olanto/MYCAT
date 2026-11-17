@@ -134,6 +134,14 @@ public class SimpleConverterApplication {
             return;
         }
 
+        // TODO (2026-11): skip unreadable sources before converting.
+        // A cloud-sync placeholder (Windows "available when online" file, attribute
+        // OFFLINE / RECALL_ON_DATA_ACCESS, provider not running) has a size but no
+        // local content: reading it blocks or fails, and the conversion run stopped
+        // on that file every night, so every later file was never converted.
+        // Before converting: check that the file is regular, not offline and that
+        // its first bytes can be read; otherwise log it to badFiles and continue.
+
         // Start convertion
         long startTime = System.currentTimeMillis();
 
